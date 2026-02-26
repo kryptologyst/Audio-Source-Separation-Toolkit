@@ -1,0 +1,8 @@
+# Synthetic dataset configuration
+_target_: src.data.dataset.SyntheticDataset
+
+n_samples: 1000
+sample_rate: 16000
+duration: 3.0
+n_sources: 2
+sources: ["vocals", "accompaniment"]

@@ -1,0 +1,72 @@
+# Default configuration for audio source separation
+defaults:
+  - _self_
+  - model: convtasnet
+  - data: synthetic
+  - training: default
+
+# Project settings
+project:
+  name: "audio-source-separation"
+  version: "0.1.0"
+  description: "Modern audio source separation toolkit"
+
+# Data settings
+data:
+  sample_rate: 16000
+  duration: 3.0
+  sources: ["vocals", "accompaniment"]
+  augment: true
+  mix_ratio: 0.5
+
+# Model settings
+model:
+  n_sources: 2
+  n_channels: 1
+  kernel_size: 16
+  stride: 8
+  hidden_channels: 512
+  n_layers: 8
+  n_repeats: 3
+  dropout: 0.0
+
+# Training settings
+training:
+  batch_size: 8
+  num_epochs: 100
+  learning_rate: 1e-3
+  weight_decay: 1e-4
+  scheduler_step: 10
+  scheduler_gamma: 0.5
+  save_interval: 5
+  early_stopping_patience: 10
+
+# Evaluation settings
+evaluation:
+  metrics: ["si_sdr", "sdr", "pesq", "stoi", "lsd"]
+  save_predictions: true
+  output_dir: "evaluation_results"
+
+# Paths
+paths:
+  data_dir: "data"
+  checkpoint_dir: "checkpoints"
+  output_dir: "outputs"
+  log_dir: "logs"
+
+# Device settings
+device:
+  use_cuda: true
+  use_mps: true
+  device_id: 0
+
+# Logging settings
+logging:
+  level: "INFO"
+  log_interval: 100
+  tensorboard: true
+  wandb: false
+
+# Reproducibility
+seed: 42
+deterministic: true

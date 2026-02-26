@@ -1,0 +1,9 @@
+# U-Net model configuration
+_target_: src.models.separation.UNet1D
+
+n_sources: 2
+n_channels: 1
+base_channels: 64
+depth: 4
+kernel_size: 3
+dropout: 0.0

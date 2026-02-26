@@ -1,0 +1,11 @@
+# Conv-TasNet model configuration
+_target_: src.models.separation.ConvTasNet
+
+n_sources: 2
+n_channels: 1
+kernel_size: 16
+stride: 8
+hidden_channels: 512
+n_layers: 8
+n_repeats: 3
+dropout: 0.0
